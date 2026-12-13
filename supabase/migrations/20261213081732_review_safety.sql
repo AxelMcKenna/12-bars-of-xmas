@@ -249,3 +249,31 @@ drop policy avatar_update on storage.objects;
 drop policy native_avatar_insert on storage.objects;
 drop policy native_avatar_update on storage.objects;
 drop policy crawl_photo_upload on storage.objects;
+
+-- A blocked participant must not be able to follow the reporting participant's map pin or latest check-in.
+alter function crawl_private.event_api(text,jsonb) rename to event_api_before_blocks;
+revoke all on function crawl_private.event_api_before_blocks(text,jsonb) from public, anon, authenticated;
+create function crawl_private.event_api(op text,body jsonb) returns jsonb
+language plpgsql security definer set search_path='' as $$
+declare
+ result jsonb;
+ hidden uuid[];
+begin
+ result := crawl_private.event_api_before_blocks(op,body);
+ if op <> 'snapshot' then return result; end if;
+ select array_agg(p.id) into hidden from public.participants p
+ where p.crawl_id=(result->'event'->>'id')::uuid and exists(
+   select 1 from crawl_private.user_blocks b where
+    (b.viewer=auth.uid() and b.author=p.user_id) or (b.author=auth.uid() and b.viewer=p.user_id)
+ );
+ if hidden is null then return result; end if;
+ return result || jsonb_build_object(
+   'locations', coalesce((select jsonb_agg(item order by pos) from jsonb_array_elements(result->'locations') with ordinality a(item,pos)
+     where not ((item->>'participant_id')::uuid=any(hidden))),'[]'::jsonb),
+   'scoreboard', coalesce((select jsonb_agg(item order by pos) from jsonb_array_elements(result->'scoreboard') with ordinality a(item,pos)
+     where not ((item->>'id')::uuid=any(hidden))),'[]'::jsonb)
+ );
+end;
+$$;
+revoke all on function crawl_private.event_api(text,jsonb) from public,anon;
+grant execute on function crawl_private.event_api(text,jsonb) to authenticated;

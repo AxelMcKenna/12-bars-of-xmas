@@ -61,6 +61,12 @@ select pg_temp.require((public.crawl_event('share_location','{"slug":"native-tes
 select pg_temp.require((public.crawl_event('location',jsonb_build_object('slug','native-test','lat',-41.3,'lng',174.7,'accuracy',30,'captured',now()))->>'ok')::bool,'fresh location publishes during the window');
 select set_config('request.jwt.claim.sub','00000000-0000-4000-a000-000000000001',false);
 select pg_temp.require(jsonb_array_length(public.crawl_event('snapshot','{"slug":"native-test"}')->'locations')=1,'member sees latest location only');
+select pg_temp.require((public.crawl_community('report_post','{"slug":"native-test","id":"30000000-0000-4000-a000-000000000001"}')->>'ok')::bool,'member can flag a post');
+select pg_temp.require((public.crawl_community('community','{"slug":"native-test","kind":"message"}')->'posts'->0->>'reported')::bool,'organiser sees the report');
+select pg_temp.require((public.crawl_community('block_author','{"slug":"native-test","id":"30000000-0000-4000-a000-000000000001"}')->>'ok')::bool,'member can block an author');
+select pg_temp.require(jsonb_array_length(public.crawl_community('community','{"slug":"native-test","kind":"photo"}')->'posts')=0,'blocked photos disappear from the feed');
+select pg_temp.require((select count(*) from storage.objects where bucket_id='crawl-photos')=0,'blocked photo bytes are private');
+select pg_temp.require(jsonb_array_length(public.crawl_event('snapshot','{"slug":"native-test"}')->'locations')=0,'block removes the other pin');
 select pg_temp.require((public.crawl_event('event_update','{"slug":"native-test","status":"finished"}')->>'ok')::bool,'organiser can close the crawl');
 select pg_temp.require(jsonb_array_length(public.crawl_event('snapshot','{"slug":"native-test"}')->'locations')=0,'closing removes live location data');
 select pg_temp.require((public.crawl_community('community_settings','{"slug":"native-test","voting_until":null}')->>'ok')::bool,'organiser closes voting');
