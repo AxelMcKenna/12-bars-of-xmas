@@ -51,6 +51,13 @@ actor Backend {
     func requestCode(email: String, create: Bool) async throws {
         _ = try await request(path: "auth/v1/otp", body: ["email": .string(email), "create_user": .bool(create)])
     }
+    func signIn(email: String, password: String) async throws -> Session {
+        let data = try await request(path: "auth/v1/token", query: [.init(name: "grant_type", value: "password")],
+                                     body: ["email": .string(email), "password": .string(password)])
+        let value = try Self.decoder().decode(Session.self, from: data)
+        session = value
+        return value
+    }
     func verify(email: String, code: String) async throws -> Session {
         let data = try await request(path: "auth/v1/verify",
                                      body: ["email": .string(email), "token": .string(code), "type": .string("email")])
@@ -95,10 +102,16 @@ actor Backend {
         return try Self.decoder().decode(T.self, from: data)
     }
 
-    func upload(bucket: String, path: String, data: Data, replace: Bool) async throws {
+    func deleteAccount() async throws {
         let access = try await token()
-        _ = try await request(path: "storage/v1/object/\(bucket)/\(path)", bytes: data,
-                              bearer: access, headers: ["Content-Type":"image/jpeg", "x-upsert": replace ? "true" : "false"])
+        _ = try await request(path: "functions/v1/xmas-delete-account", body: [:], bearer: access)
+    }
+
+    func upload(bucket: String, year: String, id: String = "", data: Data) async throws {
+        let access = try await token()
+        _ = try await request(path: "functions/v1/xmas-upload", query: [
+            .init(name: "bucket", value: bucket), .init(name: "year", value: year), .init(name: "id", value: id)
+        ], bytes: data, bearer: access, headers: ["Content-Type":"image/jpeg"])
     }
     func deletePhoto(path: String) async throws {
         let access = try await token()

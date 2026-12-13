@@ -180,6 +180,7 @@ struct ReactionCount: Codable, Identifiable, Sendable {
     var id: String { reaction }
 }
 struct Post: Codable, Identifiable, Sendable {
+    let reported: Bool?
     let id: String
     let kind: String
     let name: String

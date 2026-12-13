@@ -30,7 +30,9 @@ select pg_temp.require((public.crawl_community('schedule_reminder','{"slug":"nat
 
 select set_config('request.jwt.claim.sub','00000000-0000-4000-a000-000000000002',false);
 select pg_temp.require((public.crawl_community('post','{"slug":"native-test","id":"30000000-0000-4000-a000-000000000001","kind":"message","message":"Santa checking in"}')->>'ok')::bool,'participant can post a group message');
+reset role; -- Storage writes accepted screened images using its server credentials.
 insert into storage.objects(bucket_id,name) values('crawl-photos','10000000-0000-4000-a000-000000000001/20000000-0000-4000-a000-000000000002/30000000-0000-4000-a000-000000000002.jpg');
+set role authenticated;
 select pg_temp.require((public.crawl_community('post','{"slug":"native-test","id":"30000000-0000-4000-a000-000000000002","kind":"photo","message":"At the bar","venue":"40000000-0000-4000-a000-000000000001"}')->>'ok')::bool,'participant can publish a venue photo they uploaded');
 select pg_temp.require((public.crawl_community('push_enable',jsonb_build_object('slug','native-test','token',repeat('a',64),'environment','development'))->>'ok')::bool,'participant can register a push token');
 select pg_temp.require((public.crawl_event('checkin',jsonb_build_object('slug','native-test','at',now(),

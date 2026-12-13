@@ -5,6 +5,8 @@ import CoreLocation
 
 struct WelcomeFlow: View {
     @Bindable var store: CrawlStore
+    @State private var password = ""
+    @State private var usingPassword = false
     @State private var code = ""
     @State private var name = ""
     @FocusState private var focusedCode: Bool
@@ -33,7 +35,22 @@ struct WelcomeFlow: View {
                         TextField("Email address",text:$store.email).keyboardType(.emailAddress).textContentType(.emailAddress)
                             .textInputAutocapitalization(.never).autocorrectionDisabled().textFieldStyle(.roundedBorder)
                     }
-                    FestiveButton(title:"Email me a code",icon:"envelope") { Task { await store.sendCode() } }.disabled(store.busy)
+                    if usingPassword {
+                        SecureField("Password", text: $password)
+                            .textContentType(.password).textFieldStyle(.roundedBorder)
+                        FestiveButton(title: "Sign in") {
+                            Task {
+                                await store.signIn(password: password)
+                                password = ""
+                            }
+                        }.disabled(store.busy || password.isEmpty)
+                    } else {
+                        FestiveButton(title:"Email me a code",icon:"envelope") { Task { await store.sendCode() } }.disabled(store.busy)
+                    }
+                    Button(usingPassword ? "Use an email code" : "Use an existing password") {
+                        password = ""
+                        usingPassword.toggle()
+                    }.disabled(store.busy)
                 case .code:
                     DisplayTitle(text:"Check your email")
                     Text("Enter the sign-in code sent to \(store.email).").foregroundStyle(.secondary)
@@ -51,6 +68,7 @@ struct WelcomeFlow: View {
                         .textFieldStyle(.roundedBorder).textInputAutocapitalization(.never).autocorrectionDisabled()
                     TextField("Crawl year",text:$store.slug).keyboardType(.numberPad).textFieldStyle(.roundedBorder)
                     FestiveButton(title:"Join the event") { Task { await store.join(name:name) } }.disabled(store.busy)
+                    DeleteAccountButton(store: store)
                     FestiveButton(title:"Sign out",prominent:false) { Task { await store.signOut() } }
                 case .loading, .ready:
                     ProgressView("Opening the crawl…").frame(maxWidth:.infinity,minHeight:180)
@@ -69,6 +87,29 @@ struct WelcomeFlow: View {
                 }
             }
         }
+    }
+}
+
+private struct DeleteAccountButton: View {
+    let store: CrawlStore
+    @State private var confirming = false
+
+    var body: some View {
+        Button("Delete account", role: .destructive) { confirming = true }
+            .disabled(store.busy)
+            .alert("Permanently delete your account?", isPresented: $confirming) {
+                Button("Cancel", role: .cancel) {}
+                Button("Delete account", role: .destructive) {
+                    Task {
+                        await store.perform {
+                            try await store.api.deleteAccount()
+                            await store.signOut()
+                        }
+                    }
+                }
+            } message: {
+                Text("This removes your profile, event memberships, photos, messages and activity across all crawl years.")
+            }
     }
 }
 
@@ -282,6 +323,7 @@ struct ProfileView: View {
                     TextField("Display name",text:$name).textContentType(.nickname)
                 }
                 Button("Save name") { Task { await store.perform { _ = try await store.run("profile",["name":.string(name)]) } } }.disabled(name.isEmpty || store.busy)
+                Text("Selected profile photos are sent to OpenAI for safety screening before sharing.").font(.footnote)
                 PhotosPicker(selection:$photo,matching:.images) { Label("Choose avatar",systemImage:"photo") }
             }
             Section("Privacy and notifications") {
@@ -328,6 +370,7 @@ struct ProfileView: View {
                 }
                 if current.me.organiser { NavigationLink("Organiser tools") { OrganiserView(store:store) } }
                 NavigationLink("Get home safe") { SafetyView(crawl:current.event) }
+                DeleteAccountButton(store: store)
                 Button("Sign out",role:.destructive) { Task { await store.signOut() } }
             }
             if store.error != nil { ErrorText(message:store.error) }
@@ -354,6 +397,8 @@ struct NativePrivacyView: View {
     var body: some View {
         CrawlScroll {
             DisplayTitle(text:"Privacy")
+            Link("Privacy policy", destination: URL(string: "https://omwlyeyjwvphddhktmif.supabase.co/functions/v1/xmas-help/privacy")!)
+            Link("Contact support", destination: URL(string: "https://omwlyeyjwvphddhktmif.supabase.co/functions/v1/xmas-help/support")!)
             FestiveCard {
                 Text("Sign-in and event access").font(.headline)
                 Text("We use your email to sign you in and your display name for the guest list. Invited crawl members can see your profile, posts and check-ins. Photos and posts are optional.")
@@ -368,7 +413,7 @@ struct NativePrivacyView: View {
             }
             FestiveCard {
                 Text("Remove your content").font(.headline)
-                Text("You can remove your own posts in Community. Contact the organiser for help with event access or a data removal request.")
+                Text("You can remove your own posts in Community. Use Delete account to erase your account across all crawl years.")
             }
         }.navigationTitle("Privacy")
     }
