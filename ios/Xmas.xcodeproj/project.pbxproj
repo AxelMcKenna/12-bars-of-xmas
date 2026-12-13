@@ -1,0 +1,444 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		23B7410EF0F2A0BF75F907A7 = {
+			isa = PBXBuildFile;
+			fileRef = 0977F18B344FF0A4FFAA7FE9;
+		};
+		8B74000D513CBAE2EDF07038 = {
+			isa = PBXBuildFile;
+			fileRef = 28765EF7828E9DA1151D57DB;
+		};
+		AC0D0476AA3344F1B8E149DA = {
+			isa = PBXBuildFile;
+			fileRef = BFE589128BF5281E22D2FC88;
+		};
+		504D39F6FCAC1FC3B1C6B765 = {
+			isa = PBXBuildFile;
+			fileRef = C6929BE44FDBAF9D72A47EF9;
+		};
+		608820B0FBBEA12F2D352AC3 = {
+			isa = PBXBuildFile;
+			fileRef = 23EB4FB810242415A490A5CB;
+		};
+		CA40310B7C08DB19FE7F4AE2 = {
+			isa = PBXBuildFile;
+			fileRef = ACE1E49721A014A562C83294;
+		};
+		5046ABEA87204889CEA17D03 = {
+			isa = PBXBuildFile;
+			fileRef = CA793AEB25E274F7AB94D634;
+		};
+		88B06A351687745F15BFA3FE = {
+			isa = PBXBuildFile;
+			fileRef = E993CBE2F91B5644843E0B24;
+		};
+		8918C481051A5652C1160F1A = {
+			isa = PBXBuildFile;
+			fileRef = 8A16DF16AC864CD3C901D355;
+		};
+		5CC14CE1600ED00641D19936 = {
+			isa = PBXBuildFile;
+			fileRef = DDB4995B444EA506E32DCE83;
+		};
+		91898E1FD895108F2654113C = {
+			isa = PBXBuildFile;
+			fileRef = 0884635A3A298C792C68EFF1;
+		};
+		C0CC7B8F1B978531D67FB64C = {
+			isa = PBXBuildFile;
+			fileRef = B7993B0E0EC28948150BB0DA;
+		};
+		C99DD42535508B4F16DAF4DA = {
+			isa = PBXBuildFile;
+			fileRef = 59C53AAF180D80796FE01DB8;
+		};
+		3CF7598D266F703ABBDF9385 = {
+			isa = PBXBuildFile;
+			fileRef = C2311F0739A5B666E684CE52;
+		};
+		C81E0E41F721A01D092F089E = {
+			isa = PBXBuildFile;
+			fileRef = A2ABA77D3997F5C06F4185F0;
+		};
+		DE4CB13214A4895D4FCDA2AE = {
+			isa = PBXBuildFile;
+			fileRef = F2C9659E9D9C7DDAA275C131;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0977F18B344FF0A4FFAA7FE9 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = CommunityViews.swift;
+			path = Xmas/App/CommunityViews.swift;
+			sourceTree = "<group>";
+		};
+		28765EF7828E9DA1151D57DB = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = CrawlStore.swift;
+			path = Xmas/App/CrawlStore.swift;
+			sourceTree = "<group>";
+		};
+		BFE589128BF5281E22D2FC88 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LocalStore.swift;
+			path = Xmas/App/LocalStore.swift;
+			sourceTree = "<group>";
+		};
+		C6929BE44FDBAF9D72A47EF9 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = LocationSharing.swift;
+			path = Xmas/App/LocationSharing.swift;
+			sourceTree = "<group>";
+		};
+		23EB4FB810242415A490A5CB = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = OrganiserView.swift;
+			path = Xmas/App/OrganiserView.swift;
+			sourceTree = "<group>";
+		};
+		ACE1E49721A014A562C83294 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = ParticipantViews.swift;
+			path = Xmas/App/ParticipantViews.swift;
+			sourceTree = "<group>";
+		};
+		CA793AEB25E274F7AB94D634 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = PushRegistration.swift;
+			path = Xmas/App/PushRegistration.swift;
+			sourceTree = "<group>";
+		};
+		E993CBE2F91B5644843E0B24 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = XmasApp.swift;
+			path = Xmas/App/XmasApp.swift;
+			sourceTree = "<group>";
+		};
+		8A16DF16AC864CD3C901D355 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Backend.swift;
+			path = Xmas/Core/Backend.swift;
+			sourceTree = "<group>";
+		};
+		DDB4995B444EA506E32DCE83 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			name = Models.swift;
+			path = Xmas/Core/Models.swift;
+			sourceTree = "<group>";
+		};
+		0884635A3A298C792C68EFF1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			name = "DMSans-OFL.txt";
+			path = "Xmas/Resources/DMSans-OFL.txt";
+			sourceTree = "<group>";
+		};
+		B7993B0E0EC28948150BB0DA = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			name = "DMSans-Regular.ttf";
+			path = "Xmas/Resources/DMSans-Regular.ttf";
+			sourceTree = "<group>";
+		};
+		59C53AAF180D80796FE01DB8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			name = "InstrumentSans-OFL.txt";
+			path = "Xmas/Resources/InstrumentSans-OFL.txt";
+			sourceTree = "<group>";
+		};
+		C2311F0739A5B666E684CE52 = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			name = "InstrumentSans-Regular.ttf";
+			path = "Xmas/Resources/InstrumentSans-Regular.ttf";
+			sourceTree = "<group>";
+		};
+		A2ABA77D3997F5C06F4185F0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			name = Assets.xcassets;
+			path = Xmas/Assets.xcassets;
+			sourceTree = "<group>";
+		};
+		F2C9659E9D9C7DDAA275C131 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			name = PrivacyInfo.xcprivacy;
+			path = Xmas/PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+		1A8F87A795ED4FFC24017AD7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			name = Info.plist;
+			path = Xmas/Info.plist;
+			sourceTree = "<group>";
+		};
+		7D463CD5FE2FB9287B3AFEA0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			name = Xmas.entitlements;
+			path = Xmas/Xmas.entitlements;
+			sourceTree = "<group>";
+		};
+		7766C557000E2C1FBD76A482 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "12 Bars of Xmas.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BC064AA3F1589FEEC55214FD = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E22EBA64C22D0CD1BABC2F58 = {
+			isa = PBXGroup;
+			children = (
+				7766C557000E2C1FBD76A482,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		929FAC56F9DA0818C9B1C540 = {
+			isa = PBXGroup;
+			children = (
+				0977F18B344FF0A4FFAA7FE9,
+				28765EF7828E9DA1151D57DB,
+				BFE589128BF5281E22D2FC88,
+				C6929BE44FDBAF9D72A47EF9,
+				23EB4FB810242415A490A5CB,
+				ACE1E49721A014A562C83294,
+				CA793AEB25E274F7AB94D634,
+				E993CBE2F91B5644843E0B24,
+				8A16DF16AC864CD3C901D355,
+				DDB4995B444EA506E32DCE83,
+				0884635A3A298C792C68EFF1,
+				B7993B0E0EC28948150BB0DA,
+				59C53AAF180D80796FE01DB8,
+				C2311F0739A5B666E684CE52,
+				A2ABA77D3997F5C06F4185F0,
+				F2C9659E9D9C7DDAA275C131,
+				1A8F87A795ED4FFC24017AD7,
+				7D463CD5FE2FB9287B3AFEA0,
+				E22EBA64C22D0CD1BABC2F58,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		423A501870C15F73A96F2CFE = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1E9069BA9809C7FFDDC8FE15;
+			buildPhases = (
+				6B7A994C103289F9EBE228C0,
+				BC064AA3F1589FEEC55214FD,
+				2AA1A6799D3A16E3AF9FC41B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Xmas;
+			productName = "12 Bars of Xmas";
+			productReference = 7766C557000E2C1FBD76A482;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A9FFDAB2CAB8766F9CC16885 = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					423A501870C15F73A96F2CFE = {
+						CreatedOnToolsVersion = 16.0;
+						SystemCapabilities = {
+							com.apple.BackgroundModes = {
+								enabled = 1;
+							};
+							com.apple.Push = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 0E4DD051629A30FFC1DD0A12;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en_NZ;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 929FAC56F9DA0818C9B1C540;
+			productRefGroup = E22EBA64C22D0CD1BABC2F58;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				423A501870C15F73A96F2CFE,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		2AA1A6799D3A16E3AF9FC41B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91898E1FD895108F2654113C,
+				C0CC7B8F1B978531D67FB64C,
+				C99DD42535508B4F16DAF4DA,
+				3CF7598D266F703ABBDF9385,
+				C81E0E41F721A01D092F089E,
+				DE4CB13214A4895D4FCDA2AE,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6B7A994C103289F9EBE228C0 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23B7410EF0F2A0BF75F907A7,
+				8B74000D513CBAE2EDF07038,
+				AC0D0476AA3344F1B8E149DA,
+				504D39F6FCAC1FC3B1C6B765,
+				608820B0FBBEA12F2D352AC3,
+				CA40310B7C08DB19FE7F4AE2,
+				5046ABEA87204889CEA17D03,
+				88B06A351687745F15BFA3FE,
+				8918C481051A5652C1160F1A,
+				5CC14CE1600ED00641D19936,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		7868EA709329D3DFC022086D = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_VERSION = 5.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			};
+		};
+		8151E02EC7047729498C7BE0 = {
+			isa = XCBuildConfiguration;
+			name = Debug;
+			buildSettings = {
+				PRODUCT_NAME = "12 Bars of Xmas";
+				PRODUCT_BUNDLE_IDENTIFIER = nz.xmascrawl.ios;
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = Xmas/Xmas.entitlements;
+				INFOPLIST_FILE = Xmas/Info.plist;
+				MARKETING_VERSION = 2.0;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				XMAS_APNS_ENVIRONMENT = development;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+		};
+		EA9CFA9343D38563C82C524A = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				CLANG_ENABLE_MODULES = YES;
+				SWIFT_VERSION = 5.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+			};
+		};
+		1F06C5256DFB02E0DA2FF435 = {
+			isa = XCBuildConfiguration;
+			name = Release;
+			buildSettings = {
+				PRODUCT_NAME = "12 Bars of Xmas";
+				PRODUCT_BUNDLE_IDENTIFIER = nz.xmascrawl.ios;
+				TARGETED_DEVICE_FAMILY = 1;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_ENTITLEMENTS = Xmas/Xmas.entitlements;
+				INFOPLIST_FILE = Xmas/Info.plist;
+				MARKETING_VERSION = 2.0;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				XMAS_APNS_ENVIRONMENT = production;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0E4DD051629A30FFC1DD0A12 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7868EA709329D3DFC022086D,
+				EA9CFA9343D38563C82C524A,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1E9069BA9809C7FFDDC8FE15 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8151E02EC7047729498C7BE0,
+				1F06C5256DFB02E0DA2FF435,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = A9FFDAB2CAB8766F9CC16885;
+}
