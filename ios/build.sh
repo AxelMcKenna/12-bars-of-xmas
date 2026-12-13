@@ -43,11 +43,13 @@ if [[ "$mode" == archive ]]; then
 fi
 
 if [[ "$mode" == simulator ]]; then
+  signing=YES
   sdk=iphonesimulator
   configuration=Debug
   platform=IOSSIMULATOR
   destination='generic/platform=iOS Simulator'
 else
+  signing=NO
   sdk=iphoneos
   configuration=Release
   platform=IOS
@@ -55,7 +57,7 @@ else
 fi
 
 xcodebuild build -project "$project" -scheme Xmas -configuration "$configuration" \
-  -sdk "$sdk" -destination "$destination" -derivedDataPath "$derived" CODE_SIGNING_ALLOWED=NO
+  -sdk "$sdk" -destination "$destination" -derivedDataPath "$derived" CODE_SIGNING_ALLOWED="$signing"
 app="$derived/Build/Products/$configuration-$sdk/12 Bars of Xmas.app"
 executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")"
 test -x "$app/$executable"
