@@ -117,13 +117,20 @@ struct CommunityView: View {
                     Text(when + CrawlDate.time(post.createdAt)).font(.footnote).foregroundStyle(.secondary)
                 }
                 Spacer()
-                if post.mine || store.isOrganiser {
-                    Menu {
-                        Button("Remove post",systemImage:"trash",role:.destructive) { remove = post }
-                    } label: {
-                        Image(systemName:"ellipsis.circle").frame(width:44,height:44)
-                    }.accessibilityLabel("Post actions")
-                }
+                Menu {
+                    if !post.mine {
+                        Button("Report post", systemImage: "flag") { moderate("report_post", post) }
+                        Button("Block author", systemImage: "person.slash") { moderate("block_author", post) }
+                    }
+                    if store.isOrganiser && post.reported == true {
+                        Button("Dismiss report") { moderate("dismiss_reports", post) }
+                    }
+                    if post.mine || store.isOrganiser {
+                        Button("Remove post", systemImage: "trash", role: .destructive) { remove = post }
+                    }
+                } label: {
+                    Image(systemName: post.reported == true ? "flag.fill" : "ellipsis.circle").frame(width:44,height:44)
+                }.accessibilityLabel(post.reported == true ? "Reported post actions" : "Post actions")
             }
             if let path = post.path { PrivatePhoto(store:store,path:path) }
             if !post.message.isEmpty { Text(post.message) }
@@ -131,6 +138,17 @@ struct CommunityView: View {
                 reaction(post,key:"love",title:"Love",icon:"heart")
                 reaction(post,key:"cheer",title:"Cheer",icon:"hands.clap")
                 reaction(post,key:"santa",title:"Santa",icon:"gift")
+            }
+        }
+    }
+    private func moderate(_ action: String, _ post: Post) {
+        Task {
+            await store.perform {
+                _ = try await store.run(action, ["id": .string(post.id)], community: true)
+                store.feed = nil
+                store.messages = nil
+                await store.loadCommunity(kind: post.kind)
+                if action == "report_post" { store.notice = "Reported to the event organisers." }
             }
         }
     }
@@ -312,6 +330,7 @@ struct PublishPhoto: View {
                 Image(uiImage:image).resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius:14))
             }
             Section("Photo details") {
+                Text("Posting sends this photo to OpenAI for safety screening before other members can see it.").font(.footnote)
                 TextField("Caption (optional)",text:$caption,axis:.vertical)
                 Picker("Stop",selection:$venue) {
                     Text("No stop").tag(Optional<String>.none)

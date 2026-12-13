@@ -92,8 +92,15 @@ final class CrawlStore {
             gate = .code
         }
     }
+    func signIn(password: String) async {
+        await perform {
+            let value = try await api.signIn(email: email.trimmingCharacters(in: .whitespacesAndNewlines), password: password)
+            try LocalStore.save(value)
+            session = value
+            await bootstrap()
+        }
+    }
     func verify(_ code: String) async {
-        guard code.count >= 6, code.count <= 10, code.allSatisfy({ $0.isNumber }) else { error = "Enter the code from your email."; return }
         await perform {
             let value = try await api.verify(email: email.trimmingCharacters(in:.whitespacesAndNewlines), code: code)
             try LocalStore.save(value)
@@ -360,7 +367,7 @@ final class CrawlStore {
         let id = UUID().uuidString.lowercased()
         let kind = photo == nil ? "message" : "photo"
         let path = "\(data.event.id)/\(data.me.id)/\(id).jpg"
-        if let photo { try await api.upload(bucket:"crawl-photos",path:path,data:photo,replace:false) }
+        if let photo { try await api.upload(bucket:"crawl-photos",year:slug,id:id,data:photo) }
         do {
             let _: ActionResult = try await api.call("post",slug:slug,body:[
                 "id":.string(id),"kind":.string(kind),"message":.string(text),"venue":.text(venue)],endpoint:"crawl_community")
@@ -383,7 +390,7 @@ final class CrawlStore {
     func saveAvatar(_ image: Data) async throws {
         guard let user = userID else { return }
         let path = "\(user)/avatar.jpg"
-        try await api.upload(bucket:"crawl-avatars",path:path,data:image,replace:true)
+        try await api.upload(bucket:"crawl-avatars",year:slug,data:image)
         mediaCache["crawl-avatars/" + path] = image
         _ = try await run("native_avatar",community:true)
     }

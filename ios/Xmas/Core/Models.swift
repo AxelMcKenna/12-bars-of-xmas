@@ -44,7 +44,7 @@ enum DrinkKind: String, CaseIterable, Codable, Identifiable, Sendable {
 }
 
 struct Session: Codable, Sendable {
-    struct User: Codable, Sendable { let id: String }
+    struct User: Codable, Sendable { let id: String; let email: String? }
     let accessToken: String
     let refreshToken: String
     let expiresAt: Double?
@@ -180,6 +180,7 @@ struct ReactionCount: Codable, Identifiable, Sendable {
     var id: String { reaction }
 }
 struct Post: Codable, Identifiable, Sendable {
+    let reported: Bool?
     let id: String
     let kind: String
     let name: String

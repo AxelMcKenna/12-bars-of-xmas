@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/support", "destination": "https://omwlyeyjwvphddhktmif.supabase.co/functions/v1/xmas-help/support" },
+    { "source": "/privacy", "destination": "https://omwlyeyjwvphddhktmif.supabase.co/functions/v1/xmas-help/privacy" }
+  ]
+}

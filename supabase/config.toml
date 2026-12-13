@@ -1,0 +1,11 @@
+project_id = "12-bars-of-xmas"
+
+[functions.xmas-help]
+verify_jwt = false
+
+# These workers verify the caller with the project Auth or authenticated RPC.
+[functions.xmas-delete-account]
+verify_jwt = false
+
+[functions.xmas-upload]
+verify_jwt = false

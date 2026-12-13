@@ -18,4 +18,5 @@ sed '/^create extension if not exists pg_cron;/d; /^select cron.schedule/d' supa
 psql < supabase/migrations/20261206080310_native_v2.sql
 psql < supabase/migrations/20261206081855_native_push_token_validation.sql
 psql < supabase/migrations/20261206082034_native_push_delivery_lease.sql
+psql < supabase/migrations/20261213081732_review_safety.sql
 psql < ios/Tests/v2.sql
