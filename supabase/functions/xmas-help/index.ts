@@ -3,7 +3,7 @@ const support = `12 Bars of Xmas — Support
 
 Email ${contact} for help with invitations, sign-in, privacy, or abusive content. Include the crawl year and a description. Keep sign-in codes and passwords private.
 
-New participants need an invitation from their organiser. Enter the invitation and your email, request a code, then enter the code from your email. Existing participants can use their registered email.
+New participants need an invitation from their organiser. Enter the invitation and your email, request a sign-in email, then enter its code or copy and paste its original sign-in link in the app. Existing participants can use their registered email.
 
 Use the post menu in Community to report a post or block its author. Organisers can remove a post or ban a participant. Contact support about unresolved or urgent reports.
 

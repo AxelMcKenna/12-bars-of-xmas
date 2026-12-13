@@ -101,7 +101,6 @@ final class CrawlStore {
         }
     }
     func verify(_ code: String) async {
-        guard code.count >= 6, code.count <= 10, code.allSatisfy({ $0.isNumber }) else { error = "Enter the code from your email."; return }
         await perform {
             let value = try await api.verify(email: email.trimmingCharacters(in:.whitespacesAndNewlines), code: code)
             try LocalStore.save(value)

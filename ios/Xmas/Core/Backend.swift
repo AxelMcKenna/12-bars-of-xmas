@@ -59,8 +59,25 @@ actor Backend {
         return value
     }
     func verify(email: String, code: String) async throws -> Session {
+        let input = code.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let link = URLComponents(string: input), link.scheme == "https", link.host == base.host,
+           link.path == "/auth/v1/verify",
+           let hash = link.queryItems?.first(where: { $0.name == "token" })?.value, !hash.isEmpty,
+           let type = link.queryItems?.first(where: { $0.name == "type" })?.value,
+           ["signup", "magiclink", "email"].contains(type) {
+            let data = try await request(path: "auth/v1/verify", body: ["token_hash": .string(hash), "type": .string(type)])
+            let value = try Self.decoder().decode(Session.self, from: data)
+            guard value.user.email?.lowercased() == email.lowercased() else {
+                throw CrawlError(status: 400, message: "Use the email link sent to the address you entered.")
+            }
+            session = value
+            return value
+        }
+        guard (6...10).contains(input.count), input.allSatisfy({ $0.isNumber }) else {
+            throw CrawlError(status: 400, message: "Enter your code or paste the original sign-in link from your email.")
+        }
         let data = try await request(path: "auth/v1/verify",
-                                     body: ["email": .string(email), "token": .string(code), "type": .string("email")])
+                                     body: ["email": .string(email), "token": .string(input), "type": .string("email")])
         let value = try Self.decoder().decode(Session.self, from: data)
         session = value
         return value

@@ -45,7 +45,7 @@ struct WelcomeFlow: View {
                             }
                         }.disabled(store.busy || password.isEmpty)
                     } else {
-                        FestiveButton(title:"Email me a code",icon:"envelope") { Task { await store.sendCode() } }.disabled(store.busy)
+                        FestiveButton(title:"Send sign-in email",icon:"envelope") { Task { await store.sendCode() } }.disabled(store.busy)
                     }
                     Button(usingPassword ? "Use an email code" : "Use an existing password") {
                         password = ""
@@ -53,11 +53,11 @@ struct WelcomeFlow: View {
                     }.disabled(store.busy)
                 case .code:
                     DisplayTitle(text:"Check your email")
-                    Text("Enter the sign-in code sent to \(store.email).").foregroundStyle(.secondary)
-                    TextField("One-time code",text:$code).keyboardType(.numberPad).textContentType(.oneTimeCode)
+                    Text("Enter the code or copy the sign-in link from the email sent to \(store.email).").foregroundStyle(.secondary)
+                    TextField("Code or sign-in link",text:$code).textInputAutocapitalization(.never).autocorrectionDisabled().textContentType(.oneTimeCode)
                         .textFieldStyle(.roundedBorder).focused($focusedCode).onAppear { focusedCode = true }
-                    FestiveButton(title:"Verify code",icon:"checkmark") { Task { await store.verify(code) } }.disabled(store.busy)
-                    FestiveButton(title:"Resend code",prominent:false) { Task { await store.sendCode() } }.disabled(store.busy)
+                    FestiveButton(title:"Verify email",icon:"checkmark") { Task { await store.verify(code) } }.disabled(store.busy)
+                    FestiveButton(title:"Resend email",prominent:false) { Task { await store.sendCode() } }.disabled(store.busy)
                 case .join:
                     DisplayTitle(text:"G’day, Santa.")
                     if let profile = store.profile { Text("Signed in as \(profile.displayName)") }
@@ -123,7 +123,7 @@ struct ConsentView: View {
     var body: some View {
         CrawlScroll {
             DisplayTitle(text:"Share your location?")
-            Text("Only invited crawl members can see your latest position. Sharing ends by \(CrawlDate.time(data.event.sharingEndsAt)) Wellington time, or when the organiser closes the crawl.")
+            Text("Only invited crawl members can see your latest position. Sharing ends on \(CrawlDate.day(data.event.sharingEndsAt)) at \(CrawlDate.time(data.event.sharingEndsAt)) Wellington time, or when the organiser closes the crawl.")
             FestiveCard {
                 Toggle("Share while iPhone is locked",isOn:$background)
                 Text("This lets iOS keep updating your shared pin while you’re using another app or the screen is off. iOS may pause updates. You can stop sharing at any time.")
